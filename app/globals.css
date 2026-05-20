@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: #F9FAFB;
+    --color-surface: #FFFFFF;
+    --color-ink: #111827;
+    --color-ink-muted: #6B7280;
+    --color-ink-subtle: #9CA3AF;
+    --color-border: #E5E7EB;
+    --color-brand: #2563EB;
+    --color-brand-hover: #1D4ED8;
+    --color-success: #16A34A;
+    --color-warning: #D97706;
+    --color-danger: #DC2626;
+  }
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+}

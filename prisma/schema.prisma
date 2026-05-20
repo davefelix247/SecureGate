@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  password      String    // bcrypt hash only
+  emailVerified DateTime?
+  createdAt     DateTime  @default(now())
+}
+
+model VerificationToken {
+  identifier    String    // user email
+  token         String    @unique
+  expires       DateTime  // 15 minutes from creation
+}
+
+model PasswordResetToken {
+  email         String
+  token         String    @unique
+  expires       DateTime  // 1 hour from creation
+}
